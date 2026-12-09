@@ -24,6 +24,30 @@
           "value": "结果 2 给出至少含 $k$ 个全可分测量算符的任意策略的得分上界。若恰含 $k=dm$ 个全可分测量算符的策略能达到上界，则对题目所涵盖的参与者数和局部维数，这些计数对应的得分阈值都是紧的。"
         }
       },
+      "review": {
+        "boundary_cases": "The range includes the two-party case, all composite dimensions at least two, m = 0 with score 1 and m = d^(n − 1) with score 1/d. The lower bound on d keeps the denominator positive.",
+        "correspondence": {
+          "conclusion": "For each admissible triple there exist a density matrix, a full family of local unitary encodings and a joint projective measurement with exactly dm fully separable effects and score (d^n − dm + m)/d^n.",
+          "correspondence": "Lean uses zero-based indices and the common tensor basis of residue strings. The score is the average real Born trace of the winning effect. Substituting k = dm in Eq. (10) gives the target equality.",
+          "definitions": "Equations (1)–(3) give the probability, winning rule and uniform score. Page 4 and Appendix B define full separability, and Appendix C uses a projective measurement and unitary encodings.",
+          "hypotheses": "The registered Appendix C reading uses natural n, d at least two, m from zero through d^(n − 1) and local spaces all of dimension d. These choices make the exact count k = dm valid in Result 2.",
+          "reviewer": "site-review-kULqlEA729yjRXW3KWAsTzX5FSR9ufck2atAV_Hgmm0",
+          "scope": "This affirmative target records attainment at the multiples of d specified by the Appendix C extension. Local unitary conjugations and projective measurements are admissible strategies in the paper’s larger CPTP and POVM scenario.",
+          "source_statement": "The last sentence of Appendix C after Eq. (C3), p. 10 of arXiv:1805.00377v1, asks whether the bipartite partial-tightness result extends to the multipartite case."
+        },
+        "dependencies": "The target uses Mathlib matrix and modular arithmetic definitions. ArXiv v1 Result 2 supplies the upper bound used to interpret equality as attainment. The fixed TrureTuring declaration supplies the positive witnesses.",
+        "domains": "The paper numbers parties from one. Lean uses Fin n, ZMod d for each residue and complex matrices indexed by the joint outcome strings. The score and its bound are real.",
+        "evidence": {
+          "audit_sha256": "1e64d53a61916b73f3c92aad103c9328507bdd811032b953fcbabcd62503302a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "93cb029e3f12fba30606685b725eaaf0dc3da37656296cc7f981e79440dc68cf"
+        },
+        "nonvacuity": "The numeric assumptions admit n = d = 2 and all m from zero through two, with concrete strategies in Appendix C. The same frozen existential target is witnessed across the full range by the registered TrureTuring declaration.",
+        "preparer": "site-publication-06898afc0d0a2b046b983dcd757c531d01a183e0",
+        "reviewer": "site-review-kULqlEA729yjRXW3KWAsTzX5FSR9ufck2atAV_Hgmm0",
+        "source_sha256": "53040fe83b039834808fc82d22ce4be66b94e082eed09f849d281347d5b4e059",
+        "target_digest": "fd1932d7468af0ee23be07a48de9601a0a4ba2b7922f62fc0099b238b0cdacd4"
+      },
       "source": {
         "authors": [
           "Armin Tavakoli",
@@ -38,7 +62,7 @@
         "revision": "06898afc0d0a2b046b983dcd757c531d01a183e0",
         "sha256": "53040fe83b039834808fc82d22ce4be66b94e082eed09f849d281347d5b4e059"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fd1932d7468af0ee23be07a48de9601a0a4ba2b7922f62fc0099b238b0cdacd4"
     }
   }
