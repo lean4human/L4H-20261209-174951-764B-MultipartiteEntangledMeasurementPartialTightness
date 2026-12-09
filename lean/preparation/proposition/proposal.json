@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,d\\ge 2$ and $0\\le m\\le d^{n-1}$ be integers. All $n$ local systems have the same dimension $d$.",
+      "id": "parameters",
+      "lean_fragment": "exact ∀ n d m : ℕ, (hn : 2 ≤ n) → (hd : 2 ≤ d) → m ≤ d ^ (n - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For independent uniform input strings $x,y\\in J$, the winning output $C(x,y)\\in J$ is defined by\n$$\nC_1(x,y)=\\sum_{j=1}^{n}x_j,\\qquad C_j(x,y)=y_j-y_1\\quad (2\\le j\\le n),\n$$\nusing arithmetic modulo $d$.",
+      "id": "winning-rule",
+      "lean_fragment": "fun k => if k = 0 then ∑ i, x i else y k - y 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A strategy uses a density matrix $\\rho$ on $(\\mathbb C^d)^{\\otimes n}$, so $\\rho\\succeq 0$ and $\\operatorname{tr}(\\rho)=1$.",
+      "id": "density",
+      "lean_fragment": "(ρ.PosSemidef ∧ Matrix.trace ρ = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each party $j$ and each pair of its local inputs, choose a unitary $U^{(j)}_{x_j,y_j}$ on $\\mathbb C^d$. Write $U_{x,y}=\\bigotimes_{j=1}^n U^{(j)}_{x_j,y_j}$.",
+      "id": "local-encodings",
+      "lean_fragment": "(∀ k x y, u k x y ∈ Matrix.unitaryGroup (ZMod d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The receiver uses a joint projective measurement $(M_b)_{b\\in J}$, with each $M_b=M_b^\\dagger=M_b^2$ and $\\sum_{b\\in J}M_b=I$.",
+      "id": "projective-measurement",
+      "lean_fragment": "(∀ b, IsStarProjection (p b)) ∧ ∑ b, p b = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An effect $M_b$ is fully separable if it is a finite sum of tensor products of positive semidefinite local operators.",
+      "id": "full-separability",
+      "lean_fragment": "(∀ j v, (s j v).PosSemidef) ∧\n      ∀ i j, a i j = ∑ q, ∏ v, s q v (i v) (j v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $n,d,m$, does there exist a strategy with exactly $dm$ fully separable effects whose average winning probability attains the bound in Eq. (10) at $k=dm$?",
+      "id": "exact-count",
+      "lean_fragment": "((Finset.univ.filter (fun b => L4HMultipartiteTightness.IsFullySeparable (p b))).card = d * m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal A_{n,d}\n=\\frac{1}{d^{2n}}\\sum_{x,y\\in J}\n \\operatorname{Re}\\operatorname{tr}\\!\\left(U_{x,y}\\rho U_{x,y}^{\\dagger}M_{C(x,y)}\\right)\n=\\frac{d^n-dm+m}{d^n}.\n$$",
+      "id": "score-attainment",
+      "lean_fragment": "L4HMultipartiteTightness.score ρ u p = ((d : ℝ) ^ n - d * m + m) / (d : ℝ) ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06898afc0d0a2b046b983dcd757c531d01a183e0",
+  "reading": {
+    "en": {
+      "contribution": "The target states existence of a single strategy achieving both the exact count dm and the Eq. (10) score for every n, d at least two and every m from zero through d^(n − 1).",
+      "credit": "Tavakoli, Abbott, Renou, Gisin and Brunner prove Result 2 and the bipartite attainment in Appendix C of arXiv:1805.00377v1. Appendix C asks about the multipartite extension. The fixed TrureTuring result supplies the affirmative answer to the registered statement.",
+      "motivation": "Result 2 uses a measured average score to bound the number of non-fully-separable measurement effects. Attainment at a given count makes its numerical threshold sharp at that count.",
+      "statement": "Let $n,d\\ge 2$ and $0\\le m\\le d^{n-1}$ be integers. All $n$ local systems have the same dimension $d$.\n\nWrite $J=(\\mathbb Z/d\\mathbb Z)^n$. For independent uniform input strings $x,y\\in J$, the winning output $C(x,y)\\in J$ is defined by\n$$\nC_1(x,y)=\\sum_{j=1}^{n}x_j,\\qquad C_j(x,y)=y_j-y_1\\quad (2\\le j\\le n),\n$$\nusing arithmetic modulo $d$.\n\nA strategy uses a density matrix $\\rho$ on $(\\mathbb C^d)^{\\otimes n}$, so $\\rho\\succeq 0$ and $\\operatorname{tr}(\\rho)=1$. For each party $j$ and each pair of its local inputs, choose a unitary $U^{(j)}_{x_j,y_j}$ on $\\mathbb C^d$. Write $U_{x,y}=\\bigotimes_{j=1}^n U^{(j)}_{x_j,y_j}$. The receiver uses a joint projective measurement $(M_b)_{b\\in J}$, with each $M_b=M_b^\\dagger=M_b^2$ and $\\sum_{b\\in J}M_b=I$. An effect $M_b$ is fully separable if it is a finite sum of tensor products of positive semidefinite local operators.\n\nFor every such $n,d,m$, does there exist a strategy with exactly $dm$ fully separable effects whose average winning probability attains the bound in Eq. (10) at $k=dm$?\n$$\n\\mathcal A_{n,d}\n=\\frac{1}{d^{2n}}\\sum_{x,y\\in J}\n \\operatorname{Re}\\operatorname{tr}\\!\\left(U_{x,y}\\rho U_{x,y}^{\\dagger}M_{C(x,y)}\\right)\n=\\frac{d^n-dm+m}{d^n}.\n$$",
+      "title": "Partial tightness of Tavakoli et al.’s multipartite entangled-measurement bound"
+    },
+    "zh": {
+      "contribution": "冻结目标要求对每组范围内的参与者数、局部维数和块数，存在同一个由共享密度矩阵、局部酉编码与联合投影测量组成的策略，同时实现精确计数和式 (10) 的得分。",
+      "credit": "Tavakoli、Abbott、Renou、Gisin 和 Brunner 在 arXiv:1805.00377v1 中证明结果 2，在附录 C 证明两方的部分紧性并提出多方推广问题。固定提交中的 TrureTuring 声明证明登记的多方存在命题。",
+      "motivation": "结果 2 从平均得分推得纠缠测量算符个数的下界。构造在指定全可分算符计数下达到上界的策略，可以确认这些得分阈值的紧性。",
+      "statement": "设 $n,d\\ge 2$ 和 $0\\le m\\le d^{n-1}$ 均为整数。$n$ 个局部系统的维数均为 $d$。\n\n记 $J=(\\mathbb Z/d\\mathbb Z)^n$。对独立均匀抽取的输入串 $x,y\\in J$，获胜输出 $C(x,y)\\in J$ 由下式定义，其中运算均按模 $d$ 进行。\n$$\nC_1(x,y)=\\sum_{j=1}^{n}x_j,\\qquad C_j(x,y)=y_j-y_1\\quad (2\\le j\\le n).\n$$\n\n策略使用 $(\\mathbb C^d)^{\\otimes n}$ 上的密度矩阵 $\\rho$，满足 $\\rho\\succeq 0$ 和 $\\operatorname{tr}(\\rho)=1$。对每个参与者 $j$ 及其每对局部输入，在 $\\mathbb C^d$ 上选取酉算符 $U^{(j)}_{x_j,y_j}$。记 $U_{x,y}=\\bigotimes_{j=1}^n U^{(j)}_{x_j,y_j}$。接收者使用联合投影测量 $(M_b)_{b\\in J}$，其中每个 $M_b=M_b^\\dagger=M_b^2$，且 $\\sum_{b\\in J}M_b=I$。若测量算符 $M_b$ 可写成局部半正定算符张量积的有限和，则称它为全可分。\n\n对每组这样的 $n,d,m$，是否存在一个恰有 $dm$ 个全可分测量算符的策略，使其平均获胜概率达到式 (10) 在 $k=dm$ 时的上界？\n$$\n\\mathcal A_{n,d}\n=\\frac{1}{d^{2n}}\\sum_{x,y\\in J}\n \\operatorname{Re}\\operatorname{tr}\\!\\left(U_{x,y}\\rho U_{x,y}^{\\dagger}M_{C(x,y)}\\right)\n=\\frac{d^n-dm+m}{d^n}.\n$$",
+      "title": "Tavakoli 等人多体纠缠测量界的部分紧性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174951-764B-MultipartiteEntangledMeasurementPartialTightness",
+  "review_scope": {
+    "boundary_cases": "The range includes the two-party case, all composite dimensions at least two, m = 0 with score 1 and m = d^(n − 1) with score 1/d. The lower bound on d keeps the denominator positive.",
+    "correspondence": {
+      "conclusion": "For each admissible triple there exist a density matrix, a full family of local unitary encodings and a joint projective measurement with exactly dm fully separable effects and score (d^n − dm + m)/d^n.",
+      "correspondence": "Lean uses zero-based indices and the common tensor basis of residue strings. The score is the average real Born trace of the winning effect. Substituting k = dm in Eq. (10) gives the target equality.",
+      "definitions": "Equations (1)–(3) give the probability, winning rule and uniform score. Page 4 and Appendix B define full separability, and Appendix C uses a projective measurement and unitary encodings.",
+      "hypotheses": "The registered Appendix C reading uses natural n, d at least two, m from zero through d^(n − 1) and local spaces all of dimension d. These choices make the exact count k = dm valid in Result 2.",
+      "reviewer": "site-review-kULqlEA729yjRXW3KWAsTzX5FSR9ufck2atAV_Hgmm0",
+      "scope": "This affirmative target records attainment at the multiples of d specified by the Appendix C extension. Local unitary conjugations and projective measurements are admissible strategies in the paper’s larger CPTP and POVM scenario.",
+      "source_statement": "The last sentence of Appendix C after Eq. (C3), p. 10 of arXiv:1805.00377v1, asks whether the bipartite partial-tightness result extends to the multipartite case."
+    },
+    "dependencies": "The target uses Mathlib matrix and modular arithmetic definitions. ArXiv v1 Result 2 supplies the upper bound used to interpret equality as attainment. The fixed TrureTuring declaration supplies the positive witnesses.",
+    "domains": "The paper numbers parties from one. Lean uses Fin n, ZMod d for each residue and complex matrices indexed by the joint outcome strings. The score and its bound are real.",
+    "nonvacuity": "The numeric assumptions admit n = d = 2 and all m from zero through two, with concrete strategies in Appendix C. The same frozen existential target is witnessed across the full range by the registered TrureTuring declaration.",
+    "preparer": "site-publication-06898afc0d0a2b046b983dcd757c531d01a183e0",
+    "reviewer": "site-review-kULqlEA729yjRXW3KWAsTzX5FSR9ufck2atAV_Hgmm0",
+    "source_sha256": "53040fe83b039834808fc82d22ce4be66b94e082eed09f849d281347d5b4e059",
+    "target_digest": "fd1932d7468af0ee23be07a48de9601a0a4ba2b7922f62fc0099b238b0cdacd4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Armin Tavakoli",
+      "Alastair A. Abbott",
+      "Marc-Olivier Renou",
+      "Nicolas Gisin",
+      "Nicolas Brunner"
+    ],
+    "locator": "Appendix C, p. 10, final sentence following Eq. (C3): “We leave it as an open question whether a similar partial tightness result holds in the more general n partite case.”",
+    "path": "README.md",
+    "prior_credit": "Tavakoli, Abbott, Renou, Gisin and Brunner prove the upper bound in Result 2 and give strategies attaining it for two parties with exactly dm fully separable effects in Appendix C. Its final sentence asks about the multipartite extension. TrureTuring commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves attainment at every count dm in the stated range in D5.S3.Quantum.Measurement.MultipartiteEntangledMeasurementPartialTightness.result.",
+    "revision": "06898afc0d0a2b046b983dcd757c531d01a183e0",
+    "sha256": "53040fe83b039834808fc82d22ce4be66b94e082eed09f849d281347d5b4e059"
+  },
+  "source_digest": "53040fe83b039834808fc82d22ce4be66b94e082eed09f849d281347d5b4e059",
+  "sources": {
+    "README.md": {
+      "sha256": "53040fe83b039834808fc82d22ce4be66b94e082eed09f849d281347d5b4e059"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nabbrev L4HMultipartiteTightness.JointIndex (n d : ℕ) := Fin n → ZMod d\n\nabbrev L4HMultipartiteTightness.JointMatrix (n d : ℕ) :=\n  Matrix (L4HMultipartiteTightness.JointIndex n d)\n    (L4HMultipartiteTightness.JointIndex n d) ℂ\n\n/-- The winning output, with parties indexed from zero. -/\nnoncomputable def L4HMultipartiteTightness.winningOutcome {n d : ℕ} [NeZero n]\n    (x y : L4HMultipartiteTightness.JointIndex n d) :\n    L4HMultipartiteTightness.JointIndex n d :=\n  fun k => if k = 0 then ∑ i, x i else y k - y 0\n\nprivate noncomputable def L4HMultipartiteTightness.tensorMatrix {n d : ℕ}\n    (u : Fin n → ZMod d → ZMod d → Matrix (ZMod d) (ZMod d) ℂ)\n    (x : L4HMultipartiteTightness.JointIndex n d)\n    (y : L4HMultipartiteTightness.JointIndex n d) :\n    L4HMultipartiteTightness.JointMatrix n d :=\n  fun i j => ∏ k, u k (x k) (y k) (i k) (j k)\n\n/-- The uniform average of the winning outcome probabilities. -/\nnoncomputable def L4HMultipartiteTightness.score {n d : ℕ}\n    [NeZero n] [NeZero d] [Fintype (L4HMultipartiteTightness.JointIndex n d)]\n    [DecidableEq (L4HMultipartiteTightness.JointIndex n d)]\n    (ρ : L4HMultipartiteTightness.JointMatrix n d)\n    (u : Fin n → ZMod d → ZMod d → Matrix (ZMod d) (ZMod d) ℂ)\n    (p : L4HMultipartiteTightness.JointIndex n d →\n      L4HMultipartiteTightness.JointMatrix n d) : ℝ :=\n  ((d : ℝ) ^ (2 * n))⁻¹ *\n    ∑ x, ∑ y,\n      (Matrix.trace\n        (L4HMultipartiteTightness.tensorMatrix u x y * ρ *\n          (L4HMultipartiteTightness.tensorMatrix u x y)ᴴ *\n          p (L4HMultipartiteTightness.winningOutcome x y))).re\n\n/-- A fully separable operator is a finite sum of positive product operators. -/\ndef L4HMultipartiteTightness.IsFullySeparable {n d : ℕ}\n    (a : L4HMultipartiteTightness.JointMatrix n d) : Prop :=\n  ∃ k : ℕ, ∃ s : Fin k → Fin n → Matrix (ZMod d) (ZMod d) ℂ,\n    (∀ j v, (s j v).PosSemidef) ∧\n      ∀ i j, a i j = ∑ q, ∏ v, s q v (i v) (j v)\n\ndef L4HMultipartiteTightness.IsProjectiveMeasurement {n d : ℕ} [NeZero n] [NeZero d]\n    [Fintype (L4HMultipartiteTightness.JointIndex n d)]\n    [DecidableEq (L4HMultipartiteTightness.JointIndex n d)]\n    (p : L4HMultipartiteTightness.JointIndex n d →\n      L4HMultipartiteTightness.JointMatrix n d) : Prop :=\n  (∀ b, IsStarProjection (p b)) ∧ ∑ b, p b = 1\n\nprivate theorem L4HMultipartiteTightness.neZeroOfTwo (n : ℕ) (h : 2 ≤ n) : NeZero n :=\n  NeZero.of_pos (lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) h)\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ n d m : ℕ, (hn : 2 ≤ n) → (hd : 2 ≤ d) → m ≤ d ^ (n - 1) →\n    letI : NeZero n := L4HMultipartiteTightness.neZeroOfTwo n hn\n    letI : NeZero d := L4HMultipartiteTightness.neZeroOfTwo d hd\n    ∃ (ρ : L4HMultipartiteTightness.JointMatrix n d)\n      (u : Fin n → ZMod d → ZMod d → Matrix (ZMod d) (ZMod d) ℂ)\n      (p : L4HMultipartiteTightness.JointIndex n d →\n        L4HMultipartiteTightness.JointMatrix n d),\n      (ρ.PosSemidef ∧ Matrix.trace ρ = 1) ∧\n      (∀ k x y, u k x y ∈ Matrix.unitaryGroup (ZMod d) ℂ) ∧\n      L4HMultipartiteTightness.IsProjectiveMeasurement p ∧\n      ((Finset.univ.filter (fun b => L4HMultipartiteTightness.IsFullySeparable (p b))).card = d * m) ∧\n      L4HMultipartiteTightness.score ρ u p = ((d : ℝ) ^ n - d * m + m) / (d : ℝ) ^ n\n",
+    "state": "preparing",
+    "target_digest": "fd1932d7468af0ee23be07a48de9601a0a4ba2b7922f62fc0099b238b0cdacd4"
+  },
+  "target_id": "proposition"
+}

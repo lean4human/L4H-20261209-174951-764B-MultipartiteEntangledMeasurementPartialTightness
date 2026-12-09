@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints for m are included. At n = 2 the parameter range is exactly 0 through d, as in Appendix C.",
+      "clause": "parameters",
+      "conclusion": "For each in-range triple there is a strategy with the stated count and score, as specified by the matrix witnesses below.",
+      "definitions": "Natural n and d count parties and local basis elements. Natural m counts blocks of d outcome labels.",
+      "dependencies": "The lower bounds supply the nonzero instances for modular indexing, and natural subtraction n − 1 is exact in this range.",
+      "hypotheses": "The hypotheses impose n and d at least two and bound m by the number d^(n − 1) of such blocks.",
+      "nonvacuity": "Every n and d at least two admits m = 0, and n = d = 2 already admits m = 0, 1 and 2.",
+      "quantifiers": "The target universally quantifies the party count, common local dimension and sector count before choosing a strategy.",
+      "scope_and_credit": "Appendix C gives the two-party range. Its natural block-count extension is fixed by TrureTuring archive issue #23843.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean coordinate zero is the paper’s first party, and the remaining coordinates implement the inclusive range 2 through n.",
+      "clause": "winning-rule",
+      "conclusion": "The first output is the sum of all x coordinates. Every other output is its y coordinate minus the first y coordinate.",
+      "definitions": "A function from Fin n to ZMod d represents a length-n string in the cyclic group of residues modulo d.",
+      "dependencies": "This clause uses JointIndex and winningOutcome together with the uniform double sum in score, following paper Eqs. (2) and (3).",
+      "hypotheses": "The two strings are independently and uniformly distributed, as realized by the full double sum with its uniform weight.",
+      "nonvacuity": "The all-zero input pair has an all-zero winning output, and summing over the finite domain includes that pair.",
+      "quantifiers": "Both inputs range over all strings, and the output specifies a value at every party index for each input pair.",
+      "scope_and_credit": "The authors supply the game rule. The same modular indexing works for composite and prime dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one states are allowed. Trace one excludes the zero operator even at the parameter endpoints.",
+      "clause": "density",
+      "conclusion": "The same shared state is used in the score formula for every input pair and is among the existential witnesses.",
+      "definitions": "The joint matrix uses tensor basis strings for its rows and columns. Density means positive semidefinite with trace one.",
+      "dependencies": "The hypotheses use JointMatrix, Matrix.PosSemidef and Matrix.trace. Equation (1) uses the corresponding shared state in the Born probability.",
+      "hypotheses": "The state lives on the tensor product of n local d-dimensional complex spaces, as used by the Appendix C witness class.",
+      "nonvacuity": "A projector onto a normalized joint basis vector is a density matrix of the required size. The upstream result supplies its own state.",
+      "quantifiers": "There is one shared state per admissible triple. The state is chosen before the score ranges over inputs.",
+      "scope_and_credit": "The paper allows a more general initial state and local channels. A state in the chosen tensor dimensions is admissible for attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The indexing and unitarity conditions cover all residue values, including zero, for any d at least two.",
+      "clause": "local-encodings",
+      "conclusion": "Conjugation by the tensor product of the chosen unitaries produces the encoded shared state used for scoring.",
+      "definitions": "Each local unitary is a square complex matrix on one ZMod d basis. Entrywise products of local entries form the joint tensor matrix.",
+      "dependencies": "tensorMatrix gives the product in the tensor basis, and membership in Matrix.unitaryGroup supplies the local unitary property.",
+      "hypotheses": "Each choice is indexed only by its own party and local x and y. The input pair may vary independently at each party.",
+      "nonvacuity": "Identity local unitaries supply well-typed choices for every input. The cited result provides encodings giving the required score.",
+      "quantifiers": "The strategy chooses a single family u, with a unitarity requirement for every party and every pair of its local residues.",
+      "scope_and_credit": "Equation (1) permits any local CPTP maps. Unitary conjugations implement the witness class used in Appendix C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum runs over all d^n outcome labels, including the cases where zero or all labels are counted as fully separable.",
+      "clause": "projective-measurement",
+      "conclusion": "The projections sum to the identity, so their positive effects form a valid joint POVM in the paper’s scenario.",
+      "definitions": "An IsStarProjection is self-adjoint and idempotent. For complex matrices these conditions make it an orthogonal projection.",
+      "dependencies": "IsProjectiveMeasurement spells out both projection and normalization. Appendix C Eq. (C1) illustrates this measurement class.",
+      "hypotheses": "The outcome space consists of all strings in J, and each effect acts on the same joint Hilbert space as the state.",
+      "nonvacuity": "The projectors onto a joint product basis give a measurement of this type, and Appendix C gives a mixed-basis example for two parties.",
+      "quantifiers": "One family p is chosen for the strategy, with a projection condition for every outcome string and a sum over all labels.",
+      "scope_and_credit": "The paper’s scenario admits joint POVMs. Projective measurements give sufficient witnesses for the recorded existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pure product projector needs only one summand. The zero effect can be represented using an empty sum or a zero factor.",
+      "clause": "full-separability",
+      "conclusion": "The entrywise condition gives the entire operator equality. This predicate is evaluated on every outcome in the exact count.",
+      "definitions": "Full separability is a finite sum of positive tensor-product effects with one positive semidefinite local factor per party.",
+      "dependencies": "The predicate relies on the local matrix ordering and the entry formula for tensor products, agreeing with page 4 and Appendix B.",
+      "hypotheses": "The local factors act on the common d-dimensional spaces and are allowed to have any nonnegative trace.",
+      "nonvacuity": "The paper’s Appendix C uses separable product projectors among its outcomes, showing that the condition is genuinely attainable.",
+      "quantifiers": "For each tested effect, the number of summands and their local factors are existential, and the equality holds at every pair of matrix indices.",
+      "scope_and_credit": "This is the full-separability condition in Result 2. The different biseparable counting question appears in Conclusion (I).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 no effects are fully separable. At m = d^(n − 1) every label is fully separable.",
+      "clause": "exact-count",
+      "conclusion": "The filtered cardinality equals dm. The paper’s at-least-k premise then applies with k set to dm.",
+      "definitions": "Filtering the finite set of all outcome labels by full separability and taking its cardinality counts precisely the qualifying effects by label.",
+      "dependencies": "The exact count uses JointIndex, IsFullySeparable and Finset.univ.filter. The external upper-bound premise comes from Result 2.",
+      "hypotheses": "As m is at most d^(n − 1), the requested count dm is at most the d^n available labels.",
+      "nonvacuity": "For n = 2, Appendix C provides actual strategies with each count dm from m = 0 to m = d.",
+      "quantifiers": "For every admissible triple, the same existential measurement must meet the count and score requirements.",
+      "scope_and_credit": "Appendix C asks whether its exact-count attainment pattern extends. The archive fixes the affirmative reading at multiples of d.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right side is 1 at m = 0 and 1/d at m = d^(n − 1). At n = 2 it agrees with (d − m)/d + m/d² from Eq. (C3).",
+      "clause": "score-attainment",
+      "conclusion": "Substituting k = dm into (d^n − k + k/d)/d^n gives (d^n − dm + m)/d^n, the equality required of the witness.",
+      "definitions": "The normalized double sum averages the real Born traces against the effect at the winning label. Positive state and effect make the trace real.",
+      "dependencies": "score implements Eqs. (1)–(3) for local unitary encodings. Result 2 and Eq. (10) identify the threshold named in the question.",
+      "hypotheses": "The inputs independently range over d^n strings each. The constructed strategy satisfies density, unitarity, measurement and count conditions.",
+      "nonvacuity": "The bound is realized in Appendix C for two parties. The fixed upstream result supplies the witness for every in-range triple.",
+      "quantifiers": "There must be a score-attaining strategy for each admissible triple, with the exact-count witness and score witness being the same strategy.",
+      "scope_and_credit": "The authors prove the inequality and its bipartite attainment. The TrureTuring result proves the registered multipartite attainment equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "93cb029e3f12fba30606685b725eaaf0dc3da37656296cc7f981e79440dc68cf",
+  "repository": "lean4human/L4H-20261209-174951-764B-MultipartiteEntangledMeasurementPartialTightness",
+  "reviewer_operation": "site-review-kULqlEA729yjRXW3KWAsTzX5FSR9ufck2atAV_Hgmm0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen Original statement and Definitions and assumptions exhaust the obligations for the archive’s Appendix C reading. The eight clauses cover quantification and domains, Eq. (2), the shared state, local unitary encodings, the complete projective measurement, full separability, the exact effect count, and the uniform Born score with Eq. (10) substituted at k = dm. The same strategy satisfies every conjunct. The frozen proposition includes both endpoints and reduces to the published bipartite range and score at n = 2. The source credits the five authors for the bound, bipartite construction and question, and credits the fixed TrureTuring result for the registered multipartite attainment.",
+  "source_digest": "53040fe83b039834808fc82d22ce4be66b94e082eed09f849d281347d5b4e059",
+  "target_id": "proposition"
+}
